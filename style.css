@@ -1,0 +1,104 @@
+:root {
+    --bg-color: #0a0a0c;
+    --text-color: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --primary-color: #00d4ff;
+    --accent-shadow: rgba(0, 212, 255, 0.3);
+}
+
+[data-theme="light"] {
+    --bg-color: #f0f2f5;
+    --text-color: #1a1a1a;
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(0, 0, 0, 0.1);
+    --primary-color: #007bff;
+    --accent-shadow: rgba(0, 123, 255, 0.2);
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Inter', sans-serif;
+    transition: all 0.4s ease;
+    margin: 0;
+    padding: 20px;
+}
+
+.container { max-width: 900px; margin: 0 auto; }
+
+/* Theme Toggle */
+.theme-switch-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.theme-switch {
+    position: relative;
+    width: 50px;
+    height: 24px;
+}
+
+.theme-switch input { opacity: 0; width: 0; height: 0; }
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #333;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px; width: 18px;
+    left: 4px; bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider { background-color: var(--primary-color); }
+input:checked + .slider:before { transform: translateX(24px); }
+
+/* Glassmorphism Sections */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 32px var(--accent-shadow);
+}
+
+.header-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+
+.profile-img img {
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    border: 3px solid var(--primary-color);
+    object-fit: cover;
+}
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } .header-content { text-align: center; justify-content: center; } }
+
+.edu-item { border-left: 3px solid var(--primary-color); padding-left: 15px; margin-bottom: 15px; }
+
+.hobbies span {
+    background: var(--glass-border);
+    padding: 8px 15px;
+    border-radius: 20px;
+    margin-right: 10px;
+    font-size: 0.9rem;
+}
+
+.social-links a { color: var(--text-color); font-size: 1.5rem; margin: 0 10px; transition: 0.3s; }
+.social-links a:hover { color: var(--primary-color); }
